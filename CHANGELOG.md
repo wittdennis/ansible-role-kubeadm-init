@@ -2,6 +2,47 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [1.3.0](https://github.com/wittdennis/ansible-role-kubeadm-init/compare/edc352cada7ef83f771b14b7075603585e99f9be..1.3.0) - 2026-12-30
+#### Features
+- wait for kube-apiserver to run from the current manifest - ([da56996](https://github.com/wittdennis/ansible-role-kubeadm-init/commit/da569961cf44e473e2148ba25018dffa9a469ce2)) - Dennis Witt
+#### Continuous Integration
+- (**deps**) update wittdennis/pipelines action to v3.0.1 - ([7bc142e](https://github.com/wittdennis/ansible-role-kubeadm-init/commit/7bc142e6990013ac28f6eb435466831771b54e79)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v3 - ([2bf6cda](https://github.com/wittdennis/ansible-role-kubeadm-init/commit/2bf6cda26d00586ef299cc5238b4da76e5952b3c)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.84 - ([3c21137](https://github.com/wittdennis/ansible-role-kubeadm-init/commit/3c21137df7a2ecf0b5070079b40a1d0a1204d04c)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.83 - ([3c1a605](https://github.com/wittdennis/ansible-role-kubeadm-init/commit/3c1a60516c36034a2a6f7fe1821786bc466b8946)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.82 - ([c60f0b5](https://github.com/wittdennis/ansible-role-kubeadm-init/commit/c60f0b52f6fc342e90507db7a1a5515d0d75749b)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.81 - ([3c45450](https://github.com/wittdennis/ansible-role-kubeadm-init/commit/3c454507c50a728ce63ffa951515705d77d25d03)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.80 - ([d568fa2](https://github.com/wittdennis/ansible-role-kubeadm-init/commit/d568fa2b5e4859c92a53e1b6eac1c1b271477b0c)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.79 - ([c8e424f](https://github.com/wittdennis/ansible-role-kubeadm-init/commit/c8e424f56821e5e9363e8d661ac6f8ac3c7d9ad4)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.78 - ([16e9683](https://github.com/wittdennis/ansible-role-kubeadm-init/commit/16e96832de363be46b49085c0a86f487c2a50c79)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.77 - ([04e0984](https://github.com/wittdennis/ansible-role-kubeadm-init/commit/04e0984599642655596a1e57876f1dd74f57300e)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.76 - ([af14280](https://github.com/wittdennis/ansible-role-kubeadm-init/commit/af14280e2de9afc325b4df155f29b8eb4eeb1599)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.75 - ([8423be3](https://github.com/wittdennis/ansible-role-kubeadm-init/commit/8423be3f03ca347a8fe9c137ea516ab9bef2a5af)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.74 - ([b92ebca](https://github.com/wittdennis/ansible-role-kubeadm-init/commit/b92ebca48ef4def18bb4efe14e3d284087ed6b23)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.73 - ([9badabe](https://github.com/wittdennis/ansible-role-kubeadm-init/commit/9badabeef86e53c87b41f00a023213ed769f7cc7)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.72 - ([d76185f](https://github.com/wittdennis/ansible-role-kubeadm-init/commit/d76185f99a72da212ad7679e61110dde232cc75d)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.71 - ([aeb9790](https://github.com/wittdennis/ansible-role-kubeadm-init/commit/aeb9790ef4eab4c8baa2ffec73108bc83b34536d)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.70 - ([245ca96](https://github.com/wittdennis/ansible-role-kubeadm-init/commit/245ca964d69324f261d2ab4cdf255a6f07e7282b)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.69 - ([028d7b3](https://github.com/wittdennis/ansible-role-kubeadm-init/commit/028d7b39cfa0850598b6bd2f814d6e504d032c87)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.68 - ([224c9e6](https://github.com/wittdennis/ansible-role-kubeadm-init/commit/224c9e6aa1c55fe4e8d433f48cf20795e1559f4b)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.67 - ([05d6b84](https://github.com/wittdennis/ansible-role-kubeadm-init/commit/05d6b849590bf1e8a279caa0efd1acb6dab77440)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.66 - ([dec79c8](https://github.com/wittdennis/ansible-role-kubeadm-init/commit/dec79c8e7c9ebade2904ee9731e5cef9fa7070e9)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.65 - ([c96e681](https://github.com/wittdennis/ansible-role-kubeadm-init/commit/c96e68114bc78e2899e5172789c32a2184aa8a7d)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.64 - ([eca75ee](https://github.com/wittdennis/ansible-role-kubeadm-init/commit/eca75ee15d1eb34070093ec9fcb87c1382b9f5ca)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.63 - ([f47d8da](https://github.com/wittdennis/ansible-role-kubeadm-init/commit/f47d8da09feec3d415b7dd86f196e1b0ec568de5)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.62 - ([6997db3](https://github.com/wittdennis/ansible-role-kubeadm-init/commit/6997db3b342650529e298b9e58ef30ba741c2ecb)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.61 - ([2638905](https://github.com/wittdennis/ansible-role-kubeadm-init/commit/26389059d91cd04d004a0e9d47f7bf8106929b5d)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.60 - ([7a6320b](https://github.com/wittdennis/ansible-role-kubeadm-init/commit/7a6320b43c2e116418552ce879caf43fd36cf1e0)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.59 - ([ba8a45e](https://github.com/wittdennis/ansible-role-kubeadm-init/commit/ba8a45e3be54d2e02acb36e9f787071d1f4d6ca6)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.57 - ([905668e](https://github.com/wittdennis/ansible-role-kubeadm-init/commit/905668eda95aeb9333ca31220315e0aaaa7865bf)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.56 - ([32130f2](https://github.com/wittdennis/ansible-role-kubeadm-init/commit/32130f29965fcc97d096d17e71d78bb49328a480)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.54 - ([e0982f1](https://github.com/wittdennis/ansible-role-kubeadm-init/commit/e0982f1e0521b4e91fb5815532c3967f157b23c4)) - wittdennis-renovate[bot]
+- release with a GitHub App installation token - ([ee773d9](https://github.com/wittdennis/ansible-role-kubeadm-init/commit/ee773d9306c8a238a3638e9531aa66f163487016)) - hermes-bot
+#### Miscellaneous Chores
+- update .gitignore - ([edc352c](https://github.com/wittdennis/ansible-role-kubeadm-init/commit/edc352cada7ef83f771b14b7075603585e99f9be)) - Dennis Witt
+
+- - -
+
 ## [1.2.0](https://github.com/wittdennis/ansible-role-kubeadm-init/compare/54a92bbeec13abc73e371a34d736bb303ac63602..1.2.0) - 2026-09-10
 #### Features
 - reconcile api cert changes - ([29ba91f](https://github.com/wittdennis/ansible-role-kubeadm-init/commit/29ba91fd552133f6805b9ffd7c6588db5a0abe60)) - Dennis Witt
