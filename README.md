@@ -68,6 +68,11 @@ the role re-uploads the config to the cluster and regenerates the control plane
 static pod manifests via `kubeadm init phase`. The kubelet then restarts the
 affected static pods automatically.
 
+Every run waits until the local kube-apiserver runs from its current static pod
+manifest and answers `/readyz`, and fails after five minutes per check. With
+`serial: 1` a control plane that does not come back stops the play before the
+next one.
+
 Each control plane node owns its own static pod manifests, so run the role
 against all control plane hosts (not `run_once`) when reconciling config drift.
 Set `kubeadm_init_reconcile: false` to opt out.

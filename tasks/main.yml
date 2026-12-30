@@ -4,6 +4,18 @@
     path: /etc/kubernetes/admin.conf
   register: kubeadm_init_admin_conf
 
+- name: Get the current kube-apiserver static pod manifest
+  ansible.builtin.stat:
+    path: /etc/kubernetes/manifests/kube-apiserver.yaml
+  register: kubeadm_init_apiserver_manifest_before
+
+- name: Get the current kube-apiserver process
+  ansible.builtin.command:
+    cmd: pgrep -o -x kube-apiserver
+  register: kubeadm_init_apiserver_pid_before
+  changed_when: false
+  failed_when: false
+
 - name: Deploy config file for kubeadm
   ansible.builtin.template:
     src: "kubeadm-config.yaml.j2"
@@ -111,6 +123,46 @@
             - name: Fail after restoring the kube-apiserver manifest
               ansible.builtin.fail:
                 msg: kube-apiserver did not come back after regenerating its serving certificate
+
+- name: Wait until kube-apiserver serves with the current manifest
+  when: not ansible_check_mode
+  vars:
+    kubeadm_init_apiserver_container: >-
+      {{ (kubeadm_init_apiserver_manifest.content | b64decode | from_yaml).spec.containers[0] }}
+    kubeadm_init_apiserver_manifest_changed: >-
+      {{ kubeadm_init_apiserver_manifest.content | b64decode | hash('sha1')
+         != kubeadm_init_apiserver_manifest_before.stat.checksum | default('') }}
+    kubeadm_init_apiserver_port: >-
+      {{ kubeadm_init_apiserver_container.command | select('match', '--secure-port=') | first | split('=') | last }}
+  block:
+    - name: Read the kube-apiserver static pod manifest
+      ansible.builtin.slurp:
+        src: /etc/kubernetes/manifests/kube-apiserver.yaml
+      register: kubeadm_init_apiserver_manifest
+
+    # The previous process answers /readyz until the kubelet has replaced it.
+    - name: Wait for the kubelet to run kube-apiserver from the current manifest
+      ansible.builtin.shell:
+        cmd: pid=$(pgrep -o -x kube-apiserver) && echo "${pid}" && tr '\0' '\n' < "/proc/${pid}/cmdline"
+      register: kubeadm_init_apiserver_process
+      until:
+        - kubeadm_init_apiserver_process.rc == 0
+        - kubeadm_init_apiserver_process.stdout_lines[1:] == kubeadm_init_apiserver_container.command
+        - >-
+          not kubeadm_init_apiserver_manifest_changed
+          or kubeadm_init_apiserver_process.stdout_lines[0] != kubeadm_init_apiserver_pid_before.stdout
+      retries: 60
+      delay: 5
+      changed_when: false
+
+    - name: Wait for kube-apiserver to become ready
+      ansible.builtin.uri:
+        url: "https://{{ kubeadm_init_apiserver_container.readinessProbe.httpGet.host | ansible.utils.ipwrap }}:{{ kubeadm_init_apiserver_port }}/readyz"
+        validate_certs: false
+      register: kubeadm_init_apiserver_readyz
+      until: kubeadm_init_apiserver_readyz.status == 200
+      retries: 60
+      delay: 5
 
 - name: Print the init output to screen.
   ansible.builtin.debug:
